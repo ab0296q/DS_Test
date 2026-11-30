@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-30T06:01:12.164545Z",
+  "_captured_run_id": "r_8782f8615ff0402aa6f1e55f562ed9ca",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SOURCETARGET has 5 observations and 16 variables.",
+    "NOTE: Table WORK.SOURCETARGET1 created.",
+    "5 records created in",
+    "PROC PRINT completed: 5 observations printed, 18 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,38 @@
+                                                   The Jenner System               06:01 Monday, November 30, 2026     1
+
+                                                          internet_
+                                                            cell_
+                                          transaction_      txn_                           from_        to_
+            information_                    channel_        type_      user_     error_    account_     account_
+     Obs        date        txn_date          code          code       number     code     number       number
+
+      1      2019-07-01     2019-07-01        INT            PAY        U001      0000     100200300    400500600
+      2      2019-08-15     2019-08-15        CEL            XFR        U002      0000     100200301    400500601
+      3      2019-09-30     2019-09-30        INT            PAY        U003      0000     100200302    400500602
+      4      2019-11-11     2019-11-11        CEL            XFR        U001      0000     100200300    400500603
+      5      2019-12-31     2019-12-31        INT            PAY        U004      0000     100200304    400500604
+
+
+
+                            internet_
+            processing_    instruction_    beneficiary_    origination_                           limit_     used_
+     Obs       date           number           name            code        division      amt        amt       amt
+
+      1     2019-07-02       I000001        Acme_Ltd            O1          RETAIL     1500.00      5000    1500.00
+      2     2019-08-16       I000002        J_Smith             O2          RETAIL      250.50      2000     250.50
+      3     2019-10-01       I000003        BuildCo             O1          BUSINE     9800.00     10000    9800.00
+      4     2019-11-12       I000004        M_Naidoo            O3          RETAIL       75.25      2000     325.75
+      5     2020-01-02       I000005        Utilities           O1          RETAIL      430.00      5000     430.00
+
+
+
+             source_      target_
+             account_     account_
+     Obs      number       number
+
+      1     100200300    400500600
+      2     100200301    400500601
+      3     100200302    400500602
+      4     100200300    400500603
+      5     100200304    400500604
+
