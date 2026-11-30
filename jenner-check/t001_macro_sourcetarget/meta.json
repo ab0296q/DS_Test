@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_sourcetarget",
+  "source_file": "SourceTarget.sas",
+  "source_blob_sha": "ec110491b588065122d4941c456eaf37146e7fd2",
+  "source_commit": "5e8acfb0c5f232038a8c7c32d574852e24e0fd65",
+  "notes": "SourceTarget macro: ODBC extract replaced by a 5-row mock table with the same columns; account-number conversion (PROC SQL) and CSV export kept as written, export path made relative; PROC PRINT added to show the result."
+}

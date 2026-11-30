@@ -1,0 +1,66 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Adapted from SourceTarget.sas: the ODBC extract is replaced by a small
+5             mock table with the same columns; the second step and the export are the
+6             author's code, with the output path made relative. */
+7
+8          %macro SourceTarget(input_value, input_value1);
+9
+10           %let date_var = &input_value;
+11           %let date_var1 = &input_value1;
+12
+13           data sourcetarget;
+14             length information_date txn_date $10 transaction_channel_code $4
+15                    internet_cell_txn_type_code $4 user_number $8 error_code $4
+16                    from_account_number to_account_number $12
+17                    processing_date $10 internet_instruction_number $10
+18                    beneficiary_name $20 origination_code $4 division $6;
+19             input information_date $ txn_date $ transaction_channel_code $
+20                   internet_cell_txn_type_code $ user_number $ error_code $
+21                   from_account_number $ to_account_number $ amt limit_amt used_amt
+22                   processing_date $ internet_instruction_number $
+23                   beneficiary_name $ origination_code $ division $;
+24             datalines;
+30         ;
+31           run;
+32
+33           proc sql;
+34         		create table sourcetarget1
+35         			as select *,
+36         				input(from_account_number,32.) as source_account_number,
+37         				input(to_account_number,32.) as target_account_number
+38         			from sourcetarget;
+39         	quit;
+40
+41         	proc export data=sourcetarget1
+42         		outfile="SourceTarget_&date_var..csv"
+43         		dbms=csv
+44         		replace;
+45         	run;
+46         %mend;
+47
+48         %SourceTarget('2019-07-01','2019-12-31');
+NOTE: DATA WORK.SOURCETARGET
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.SOURCETARGET has 5 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table WORK.SOURCETARGET1 created.
+NOTE: PROC SQL statement used.
+NOTE: PROC EXPORT data=WORK.SOURCETARGET1 outfile=SourceTarget_'2019-07-01'.csv
+
+5 records created in SourceTarget_'2019-07-01'.csv from WORK.SOURCETARGET1.
+NOTE: "SourceTarget_'2019-07-01'.csv" file was successfully created.
+49
+50         proc print data=sourcetarget1;
+51         run;
+NOTE: PROC PRINT data=WORK.SOURCETARGET1
+
+NOTE: PROC PRINT completed: 5 observations printed, 18 variables
